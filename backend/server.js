@@ -148,15 +148,16 @@ app.post("/api/chat", async (req, res) => {
       parts: [{ text: m.content }]
     }));
 
-    const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+    const result = await ai.models.generateContent({
+      model: "gemini-1.5-flash",
       contents: history,
       config: {
         systemInstruction: SYSTEM_PROMPT
       }
     });
 
-    const aiMessage = response.text;
+    const aiMessage = result.text;
+
 
     // Save AI response to History (only if MongoDB is connected)
     chat.messages.push({ role: "assistant", content: aiMessage });
